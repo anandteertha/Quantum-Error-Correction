@@ -8,26 +8,26 @@ CSC/ECE 569, Fall 2026. Group 4, Project 5: Quantum Error Detection.
 
 ## Problem
 
-Error detection codes such as the [[4,2,2]] code flag any single-qubit error, but they cannot correct it, so runs that fail a check are thrown away and repeated. The encoding and checking circuits are made of the same noisy gates the code is supposed to protect against. We want to find out when the drop in logical errors is worth the extra gates and the discarded runs.
+Quantum gates can make mistakes. Error detection codes such as the [[4,2,2]] code can detect any single-qubit error, but they cannot correct it, so runs that fail a check are discarded and repeated. Encoding and checking also require more gates, and those extra gates can fail too. We want to find out when the reduction in logical errors is worth the extra gates and the discarded runs.
 
-We build on three experiments: Córcoles et al. (2015, a [[2,0,2]] check on four superconducting qubits), Linke et al. (2017, a fault-tolerant [[4,2,2]] logical qubit on trapped ions) and Vuillot (2018, 20 encoded circuits on the IBM 5Q chip).
+We build on three experiments. Córcoles et al. (2015) ran a [[2,0,2]] check on four superconducting qubits, Linke et al. (2017) built a fault-tolerant [[4,2,2]] logical qubit on trapped ions, and Vuillot (2018) ran 20 encoded circuits on the IBM 5Q chip.
 
 ## Research questions
 
-1. **Break-even.** For which data error and two-qubit gate error does the protected logical qubit beat a bare physical qubit, and how many attempts does each accepted result cost?
-2. **Circuit design.** How much does fault-tolerant wiring matter? We compare the protected qubit with the gauge qubit (Linke), and the FTv1, NFT and FTv2 preparations (Vuillot) at equal noise.
-3. **Current hardware.** Does Vuillot's average advantage survive current IBM noise and layouts once encoded runs pay for their discarded shots and bare runs get readout error mitigation?
+1. For which data error and two-qubit gate error does the protected logical qubit do better than a bare physical qubit, and how many attempts does each accepted result cost?
+2. How much does fault-tolerant circuit design matter? We compare the protected qubit with the gauge qubit (Linke), and the FTv1, NFT and FTv2 preparations (Vuillot) under the same noise.
+3. Does Vuillot's average advantage still hold with current IBM noise and qubit layouts, once we count the discarded shots against the encoded circuits and use readout error mitigation on the bare ones?
 
 ## Plan
 
 | Stage | What we do |
 |:--|:--|
-| 1. Ideal circuits | Build the circuits from Córcoles (Fig. 1c), Linke (Fig. 2) and Vuillot (Figs. 3, 4, 7). Inject known X, Y, Z errors, sweep a Y rotation, and check every single fault location. |
-| 2. Controlled noise | Vary data qubit noise and two-qubit gate noise separately. Compare an unencoded qubit, the encoded circuit with only the final parity check, and the encoded circuit with the ancilla check. Map where the protected qubit wins. |
-| 3. Current IBM noise | Run Vuillot's 20 circuits with a noise model from a current IBM backend, and on hardware if the course allocation allows. Compare at equal total shots, add readout mitigation for bare circuits, and check that routing does not add SWAPs that break fault tolerance. |
+| 1. Ideal circuits | Build the circuits from Córcoles (Fig. 1c), Linke (Fig. 2) and Vuillot (Figs. 3, 4, 7). Apply known X, Y and Z errors, sweep a Y rotation, and test every single fault location. |
+| 2. Controlled noise | Change data qubit noise and two-qubit gate noise separately. Compare an unencoded qubit, the encoded circuit with only the final parity check, and the encoded circuit with the ancilla check. Find where the protected qubit does better. |
+| 3. Current IBM noise | Run Vuillot's 20 circuits with a noise model from a current IBM backend, and on hardware if the course allocation allows. Use the same total shots for encoded and bare circuits, add readout mitigation for the bare ones, and check whether routing adds SWAP gates that break fault tolerance. |
 | 4. If time permits | Correlated X1X3 errors, checks between logical gates, and virtual error detection (Tsubouchi et al.). |
 
-Tools: Python, Qiskit, Qiskit Aer (AerSimulator, SamplerV2).
+We use Python, Qiskit and Qiskit Aer (AerSimulator, SamplerV2).
 
 ## What we measure
 
@@ -45,7 +45,7 @@ Tools: Python, Qiskit, Qiskit Aer (AerSimulator, SamplerV2).
 | 3 (Nov 6 to 12) | Stage 3 benchmark, routing check, hardware runs | Dimitri, Teng |
 | 4 (Nov 13 to 19) | Confidence intervals, Stage 4 if time, report | All |
 
-Dates will move with the deadline of the technical part.
+We will adjust the dates once the deadline for the technical part is posted.
 
 ## Planned layout
 
