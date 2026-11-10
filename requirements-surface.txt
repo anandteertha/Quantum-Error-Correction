@@ -1,0 +1,4 @@
+# Extra packages for the rotated surface-code memory (Dimitri's module).
+# Install after the shared package: pip install -e ".[test]" -r requirements-surface.txt
+stim==1.16.0
+pymatching==2.4.0
