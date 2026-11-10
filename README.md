@@ -6,6 +6,36 @@ CSC/ECE 569, Fall 2026. Group 4, Project 5: Quantum Error Detection.
 
 **Proposal (HW4):** [project_group4.pdf](project_group4.pdf)
 
+## Active first-half milestone: logical memory
+
+The team's first-half work plan assigns Anand the
+seven-data-qubit Steane memory with ideal checks and storage-only Pauli noise.
+His implementation, tests, correction-on/off sweep, raw counts, and method note
+are now in this repository. The original error-detection proposal below remains
+historical context; its [[4,2,2]] circuits are a different scope.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e '.[test]'
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m quantum_memory.run_steane --config configs/steane_sweep.json --output data/steane
+```
+
+- [Usage, circuit conventions, and interface for Teng](docs/steane_integration.md)
+- [Steane implementation](src/quantum_memory/steane.py)
+- [Method note](report/steane_methods.md)
+- [Findings and limitations](report/steane_findings.md)
+- [Observed sweep results and 95% confidence intervals](data/steane/summary.md)
+- [Machine-readable results](data/steane/results.jsonl) and [CSV](data/steane/results.csv)
+- [Dimitri cross-review status and checklist](report/dimitri_review_checklist.md)
+
+The sweep covers both bases, 1/3/5 rounds, all four planned noise probabilities,
+and correction on/off: 48 settings and 480,000 shots. Surface-code and physical
+baseline modules remain teammates' work. No hardware or circuit-level fault
+tolerance result is claimed.
+
+## Original proposal
+
 ## Problem
 
 Quantum gates can make mistakes. Error detection codes such as the [[4,2,2]] code can detect any single-qubit error, but they cannot correct it, so runs that fail a check are discarded and repeated. Encoding and checking also require more gates, and those extra gates can fail too. We want to find out when the reduction in logical errors is worth the extra gates and the discarded runs.

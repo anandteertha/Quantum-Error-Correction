@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantum-memory"
+version = "0.1.0"
+description = "Ideal-check Steane logical-memory experiments"
+requires-python = ">=3.11"
+dependencies = ["qiskit==2.6.2", "qiskit-aer==0.18.2"]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+steane-memory = "quantum_memory.run_steane:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
