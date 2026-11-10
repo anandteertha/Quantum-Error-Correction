@@ -30,9 +30,26 @@ python -m venv .venv
 - [Dimitri cross-review status and checklist](report/dimitri_review_checklist.md)
 
 The sweep covers both bases, 1/3/5 rounds, all four planned noise probabilities,
-and correction on/off: 48 settings and 480,000 shots. Surface-code and physical
-baseline modules remain teammates' work. No hardware or circuit-level fault
-tolerance result is claimed.
+and correction on/off: 48 settings and 480,000 shots. Dimitri's surface-code memory
+is described in [docs/surface_integration.md](docs/surface_integration.md). No hardware
+or circuit-level fault tolerance result is claimed.
+
+### Physical baseline and comparison (Teng)
+
+The physical (unencoded) memory uses the same grid, shots, seeding rule and record fields
+as the two code sweeps. One command reads `data/physical`, `data/steane` and `data/surface`
+and writes the comparison tables, checks and plots to `report/comparison`.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e '.[test]' -r requirements-surface.txt -r requirements-analysis.txt
+.\.venv\Scripts\python.exe -m qmem.run_physical --config configs/physical_sweep.json --output data/physical
+.\.venv\Scripts\python.exe -m qmem compare
+```
+
+- [Usage, statistics and checks](docs/physical_and_comparison.md)
+- [Evaluation note](report/evaluation_note.md)
+- [Physical vs Steane vs surface, rates with 95% intervals](report/comparison/summary.md), [checks](report/comparison/checks.md) and [plot](report/comparison/figures/ler_vs_p.png)
+- [Physical sweep results](data/physical/summary.md) and [machine-readable results](data/physical/results.jsonl)
 
 ## Original proposal
 

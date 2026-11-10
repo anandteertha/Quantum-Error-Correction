@@ -1,0 +1,4 @@
+# Extra packages for the physical baseline and the comparison plots (Teng's part).
+# Install after the shared package: pip install -e ".[test]" -r requirements-surface.txt -r requirements-analysis.txt
+matplotlib==3.11.2
+stim==1.16.0
