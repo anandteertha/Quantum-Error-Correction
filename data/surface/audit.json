@@ -1,0 +1,299 @@
+{
+  "status": "passed",
+  "settings": 48,
+  "shots": 480000,
+  "max_absolute_standardized_deviation": 1.8475463583653322,
+  "python_version": "3.13.0",
+  "checks": "grid, config IDs, raw provenance, retained shots, re-decoded failures, Wilson intervals, resources, enumeration-based prediction",
+  "prediction_note": "exact enumeration of one-round error patterns through the same decoder, combined over independent rounds; six-SD diagnostic, not a grid-wide test",
+  "records": [
+    {
+      "config_id": "4e7cb70cd6eaaa73",
+      "logical_failures": 0,
+      "predicted_logical_error_rate": 7.97927881401872e-06,
+      "absolute_standardized_deviation": 0.28247729967941043
+    },
+    {
+      "config_id": "df254a4fcb8b22f8",
+      "logical_failures": 19,
+      "predicted_logical_error_rate": 0.001997334518518523,
+      "absolute_standardized_deviation": 0.21800960621912355
+    },
+    {
+      "config_id": "90145c70dea8bec6",
+      "logical_failures": 1,
+      "predicted_logical_error_rate": 7.14415837972937e-05,
+      "absolute_standardized_deviation": 0.33788903269190385
+    },
+    {
+      "config_id": "e254a4a2d09a7174",
+      "logical_failures": 58,
+      "predicted_logical_error_rate": 0.00597603200000002,
+      "absolute_standardized_deviation": 0.2283950766841723
+    },
+    {
+      "config_id": "19ea809a279a74fd",
+      "logical_failures": 6,
+      "predicted_logical_error_rate": 0.0007794547211933955,
+      "absolute_standardized_deviation": 0.6430263427416534
+    },
+    {
+      "config_id": "28e1b05b8ceb0ce9",
+      "logical_failures": 211,
+      "predicted_logical_error_rate": 0.019734518518518485,
+      "absolute_standardized_deviation": 0.9817495078248886
+    },
+    {
+      "config_id": "8ea44d6facceb176",
+      "logical_failures": 63,
+      "predicted_logical_error_rate": 0.006655810351529956,
+      "absolute_standardized_deviation": 0.43759084912001966
+    },
+    {
+      "config_id": "f822aa0aa24e26fc",
+      "logical_failures": 556,
+      "predicted_logical_error_rate": 0.05763200000000002,
+      "absolute_standardized_deviation": 0.8719299446329647
+    },
+    {
+      "config_id": "403828193eb915cb",
+      "logical_failures": 0,
+      "predicted_logical_error_rate": 2.3937454430744687e-05,
+      "absolute_standardized_deviation": 0.48926503498805063
+    },
+    {
+      "config_id": "d68ac03063979fbb",
+      "logical_failures": 54,
+      "predicted_logical_error_rate": 0.005968099356709722,
+      "absolute_standardized_deviation": 0.7375748746589615
+    },
+    {
+      "config_id": "730144bf8c1e8825",
+      "logical_failures": 1,
+      "predicted_logical_error_rate": 0.00021429412945106474,
+      "absolute_standardized_deviation": 0.7808458842926105
+    },
+    {
+      "config_id": "9224b6e6cabce0a5",
+      "logical_failures": 154,
+      "predicted_logical_error_rate": 0.017714671936340298,
+      "absolute_standardized_deviation": 1.7547047858982847
+    },
+    {
+      "config_id": "a9f0e98d1d4dd538",
+      "logical_failures": 25,
+      "predicted_logical_error_rate": 0.002334720759835651,
+      "absolute_standardized_deviation": 0.34245885952508487
+    },
+    {
+      "config_id": "c4c8559131fbf7d1",
+      "logical_failures": 552,
+      "predicted_logical_error_rate": 0.056897590757952976,
+      "absolute_standardized_deviation": 0.7328357314240558
+    },
+    {
+      "config_id": "85e8b9d8c7cf1c09",
+      "logical_failures": 206,
+      "predicted_logical_error_rate": 0.01970281159055076,
+      "absolute_standardized_deviation": 0.6455660361884921
+    },
+    {
+      "config_id": "314702dedc982738",
+      "logical_failures": 1515,
+      "predicted_logical_error_rate": 0.15373300208775992,
+      "absolute_standardized_deviation": 0.6190872681190092
+    },
+    {
+      "config_id": "88bd1f9bb028b5bc",
+      "logical_failures": 0,
+      "predicted_logical_error_rate": 3.989512071261858e-05,
+      "absolute_standardized_deviation": 0.6316384440229685
+    },
+    {
+      "config_id": "abd206ae6d562ecf",
+      "logical_failures": 103,
+      "predicted_logical_error_rate": 0.009907203775202156,
+      "absolute_standardized_deviation": 0.3966010017693003
+    },
+    {
+      "config_id": "b266475dbfbf3b41",
+      "logical_failures": 3,
+      "predicted_logical_error_rate": 0.000357105855572748,
+      "absolute_standardized_deviation": 0.30224541071023364
+    },
+    {
+      "config_id": "a061dad7cf10afd5",
+      "logical_failures": 292,
+      "predicted_logical_error_rate": 0.02917438680733836,
+      "absolute_standardized_deviation": 0.015219214394180437
+    },
+    {
+      "config_id": "f9f8334726208ada",
+      "logical_failures": 44,
+      "predicted_logical_error_rate": 0.0038851415402572087,
+      "absolute_standardized_deviation": 0.8276176068731309
+    },
+    {
+      "config_id": "47b14528af0c97dc",
+      "logical_failures": 926,
+      "predicted_logical_error_rate": 0.09118497446359325,
+      "absolute_standardized_deviation": 0.49154681648950316
+    },
+    {
+      "config_id": "060c707181b782d3",
+      "logical_failures": 322,
+      "predicted_logical_error_rate": 0.032404771284737954,
+      "absolute_standardized_deviation": 0.11564256494473747
+    },
+    {
+      "config_id": "5c347da44206cfbc",
+      "logical_failures": 2238,
+      "predicted_logical_error_rate": 0.2289568100695455,
+      "absolute_standardized_deviation": 1.227340316682772
+    },
+    {
+      "config_id": "283f7477b7e33297",
+      "logical_failures": 0,
+      "predicted_logical_error_rate": 7.97927881401872e-06,
+      "absolute_standardized_deviation": 0.28247729967941043
+    },
+    {
+      "config_id": "b794fa0455a2ade7",
+      "logical_failures": 19,
+      "predicted_logical_error_rate": 0.001997334518518523,
+      "absolute_standardized_deviation": 0.21800960621912355
+    },
+    {
+      "config_id": "270c1d58d2e6a3b3",
+      "logical_failures": 1,
+      "predicted_logical_error_rate": 7.14415837972937e-05,
+      "absolute_standardized_deviation": 0.33788903269190385
+    },
+    {
+      "config_id": "d0d3e7ed1805160a",
+      "logical_failures": 74,
+      "predicted_logical_error_rate": 0.00597603200000002,
+      "absolute_standardized_deviation": 1.8475463583653322
+    },
+    {
+      "config_id": "3a94340f930e1f0c",
+      "logical_failures": 11,
+      "predicted_logical_error_rate": 0.0007794547211933955,
+      "absolute_standardized_deviation": 1.1485853197029194
+    },
+    {
+      "config_id": "29f1921d5a444a87",
+      "logical_failures": 173,
+      "predicted_logical_error_rate": 0.019734518518518485,
+      "absolute_standardized_deviation": 1.7503623372122998
+    },
+    {
+      "config_id": "9d728cd051b1e159",
+      "logical_failures": 71,
+      "predicted_logical_error_rate": 0.006655810351529956,
+      "absolute_standardized_deviation": 0.546283503581443
+    },
+    {
+      "config_id": "7f0379d0ffd17c47",
+      "logical_failures": 561,
+      "predicted_logical_error_rate": 0.05763200000000002,
+      "absolute_standardized_deviation": 0.6573802535323354
+    },
+    {
+      "config_id": "853ee5405521944c",
+      "logical_failures": 0,
+      "predicted_logical_error_rate": 2.3937454430744687e-05,
+      "absolute_standardized_deviation": 0.48926503498805063
+    },
+    {
+      "config_id": "f7d52fadd99deaf8",
+      "logical_failures": 48,
+      "predicted_logical_error_rate": 0.005968099356709722,
+      "absolute_standardized_deviation": 1.5165669991325357
+    },
+    {
+      "config_id": "6e79e52e810c2891",
+      "logical_failures": 2,
+      "predicted_logical_error_rate": 0.00021429412945106474,
+      "absolute_standardized_deviation": 0.09765604064720156
+    },
+    {
+      "config_id": "8aee4bbf169cfb64",
+      "logical_failures": 169,
+      "predicted_logical_error_rate": 0.017714671936340298,
+      "absolute_standardized_deviation": 0.6175858976773719
+    },
+    {
+      "config_id": "ab646c469bc783db",
+      "logical_failures": 19,
+      "predicted_logical_error_rate": 0.002334720759835651,
+      "absolute_standardized_deviation": 0.9007421348087004
+    },
+    {
+      "config_id": "ca4b9a782951a4e1",
+      "logical_failures": 582,
+      "predicted_logical_error_rate": 0.056897590757952976,
+      "absolute_standardized_deviation": 0.5622391763371123
+    },
+    {
+      "config_id": "c09936d9c7441fbc",
+      "logical_failures": 185,
+      "predicted_logical_error_rate": 0.01970281159055076,
+      "absolute_standardized_deviation": 0.8654751918497247
+    },
+    {
+      "config_id": "6f1ffbac55c5ed7c",
+      "logical_failures": 1492,
+      "predicted_logical_error_rate": 0.15373300208775992,
+      "absolute_standardized_deviation": 1.256749330541051
+    },
+    {
+      "config_id": "0d4dc87e65854f8c",
+      "logical_failures": 1,
+      "predicted_logical_error_rate": 3.989512071261858e-05,
+      "absolute_standardized_deviation": 0.9516089123966981
+    },
+    {
+      "config_id": "a00ea39969f341a7",
+      "logical_failures": 109,
+      "predicted_logical_error_rate": 0.009907203775202156,
+      "absolute_standardized_deviation": 1.002412835078158
+    },
+    {
+      "config_id": "a1979e383eaa5b8c",
+      "logical_failures": 2,
+      "predicted_logical_error_rate": 0.000357105855572748,
+      "absolute_standardized_deviation": 0.8315175977370067
+    },
+    {
+      "config_id": "51af116620be62ff",
+      "logical_failures": 275,
+      "predicted_logical_error_rate": 0.02917438680733836,
+      "absolute_standardized_deviation": 0.994911182541926
+    },
+    {
+      "config_id": "8cfb1860f0728dea",
+      "logical_failures": 47,
+      "predicted_logical_error_rate": 0.0038851415402572087,
+      "absolute_standardized_deviation": 1.3098574872976956
+    },
+    {
+      "config_id": "8c093e1aae94fafb",
+      "logical_failures": 936,
+      "predicted_logical_error_rate": 0.09118497446359325,
+      "absolute_standardized_deviation": 0.8389234565872588
+    },
+    {
+      "config_id": "6b944c14a3cb9a55",
+      "logical_failures": 317,
+      "predicted_logical_error_rate": 0.032404771284737954,
+      "absolute_standardized_deviation": 0.39801263722495095
+    },
+    {
+      "config_id": "c06fc25b07de83ae",
+      "logical_failures": 2347,
+      "predicted_logical_error_rate": 0.2289568100695455,
+      "absolute_standardized_deviation": 1.3669009432093682
+    }
+  ]
+}
