@@ -12,11 +12,8 @@ are ideal, so the results demonstrate data-error correction under the stated
 model rather than circuit-level fault tolerance.
 
 The [HW5 report](report2.pdf) has an
-[editable source](report/technical_report.md) and an
-[evidence map](report/evidence_map.md). See the
-[submission checklist](report/submission_checklist.md) for the remaining team
-review. The older [[4,2,2]] [HW4 proposal](project_group4.pdf) describes a
-different project scope.
+[editable source](report/technical_report.md). The older [[4,2,2]]
+[HW4 proposal](project_group4.pdf) describes a different project scope.
 
 ## Reproduce the checks and comparison
 
@@ -54,7 +51,7 @@ install Pandoc and XeLaTeX, then run:
 | `configs/` | Three documented experiment grids |
 | `data/` | Saved per-setting records, raw coded-memory counts, and audits |
 | `report/comparison/` | Combined table, checks, shot estimates, and reproducible figures |
-| `report/` | Joint report, individual method/findings notes, evidence and review records |
+| `report/` | Report source and individual method/findings notes |
 | `tests/` | Circuit, decoder, baseline, schema, statistics, and integration tests |
 
 The Steane and surface sweeps each have 48 settings and 480,000 shots;
@@ -65,5 +62,3 @@ and output conventions are in [Steane integration](docs/steane_integration.md),
 a new output directory to preserve the checked-in evidence. The source
 records include seeds, simulator versions, configuration IDs, failure counts,
 pointwise 95% Wilson intervals, and circuit resource counts.
-
-The team should verify the final report against the course submission requirements.

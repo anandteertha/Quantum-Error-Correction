@@ -32,8 +32,9 @@ using zero syndrome alone as evidence of successful recovery.
 The gate/check model is deliberately ideal. Multiple data errors remain capable
 of logical failure; noisy extraction and realistic gate costs could change the
 comparison. The [integrated comparison](comparison/summary.md) includes
-the physical baseline and surface memory. The [independent surface review](dimitri_review_checklist.md)
-records the preparation-boundary qualification; Anand's sign-off is pending.
+the physical baseline and surface memory. The
+[surface integration note](../docs/surface_integration.md) explains the
+preparation-boundary difference.
 
 Evidence: [all observed counts and intervals](../data/steane/summary.md),
 [JSONL records](../data/steane/results.jsonl),
