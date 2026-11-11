@@ -4,8 +4,8 @@ The completed sweep contains 48 settings and 480,000 simulated shots, including
 both target bases and correction-disabled controls. In each of the 24 matching
 basis/round/noise settings, the correction-enabled sample had fewer logical
 failures than its disabled control. The two modes use distinct simulator seeds.
-These observations compare two Steane-memory modes; they do not establish an
-advantage over a physical qubit or the surface code.
+The cross-code comparison is reported separately in
+[`report/comparison/summary.md`](comparison/summary.md).
 
 For five storage rounds at p = 0.03:
 
@@ -20,7 +20,7 @@ At p = 0.001, every corrected setting observed zero failures. For any one such
 10,000-shot setting, the pointwise Wilson upper bound is approximately 0.0384%;
 zero observed failures do not establish a zero underlying logical error rate.
 Longer runs would be needed to estimate those very small probabilities precisely.
-No grid-wide significance or threshold claim is made.
+The sweep uses a single code distance and does not measure a threshold.
 
 The [raw-count audit](../data/steane/audit.json) passed for every setting. The
 largest absolute difference from the independent ideal-channel prediction was
@@ -31,9 +31,9 @@ using zero syndrome alone as evidence of successful recovery.
 
 The gate/check model is deliberately ideal. Multiple data errors remain capable
 of logical failure; noisy extraction and realistic gate costs could change the
-comparison. Surface-code and baseline comparisons await the other modules.
-Anand's assigned cross-review of Dimitri's module is pending source availability;
-the [review checklist](dimitri_review_checklist.md) records what must be checked.
+comparison. The [integrated comparison](comparison/summary.md) includes
+the physical baseline and surface memory. The [independent surface review](dimitri_review_checklist.md)
+records the preparation-boundary qualification; Anand's sign-off is pending.
 
 Evidence: [all observed counts and intervals](../data/steane/summary.md),
 [JSONL records](../data/steane/results.jsonl),

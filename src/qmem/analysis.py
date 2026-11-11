@@ -277,8 +277,9 @@ def run_checks(pooled: dict, validation: dict = None) -> list:
                 worse += 1
                 lines.append(f"correction made it worse: {key}")
     if better or worse:
-        add("Correction on beats correction off", "WARN" if worse else "PASS",
-            f"on is significantly lower in {better} settings, higher in {worse}", lines)
+        add("Correction on versus off", "WARN" if worse else "PASS",
+            f"pointwise two-sided Fisher p < 0.05: on lower in {better} settings, higher in {worse}; "
+            "these tests are unadjusted for the 48 comparisons", lines)
     return checks
 
 
@@ -295,8 +296,10 @@ def shots_advice(rows: list, rel: float = 0.2) -> list:
         if r["failures"] == 0:
             ref = r["expected"] or r["ci_high"]
             need = math.ceil(10 / ref)
-            note = (f"no failures, rate below {r['ci_high']:.1e}; about {need:,} shots to see ~10 failures"
-                    + (" (from the exact expectation)" if r["expected"] else " (from the upper bound, so likely more)"))
+            note = (f"0 failures; pointwise 95% Wilson upper bound {r['ci_high']:.1e}; "
+                    f"about {need:,} shots for 10 expected failures"
+                    + (" (using the exact model rate)" if r["expected"] else
+                       " (using the upper bound; actual need may be higher)"))
         else:
             need = shots_for_relative_halfwidth(r["expected"] or r["rate"], rel)
             note = f"about {need:,} shots for a +/-{int(rel * 100)}% interval" + (
@@ -348,7 +351,7 @@ def write_csv(path, rows) -> None:
         Path(path).write_text("")
         return
     with Path(path).open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -407,10 +410,12 @@ def write_summary_md(path, rows, comparison, conf, method, synthetic: bool) -> N
                   "measures them one after another; the surface code has one check qubit per check.", ""]
     if comparison:
         n_dist = sum(c["distinguishable"] for c in comparison)
+        n_adjusted = sum(c["pvalue"] < 0.05 / len(comparison) for c in comparison)
         lines += ["## Steane vs surface (correction on)", "",
-                  f"Different at the 5% level in {n_dist} of {len(comparison)} settings. Pointwise Fisher exact "
-                  "tests, no correction for testing many settings at once, so about one of 24 can come out "
-                  "different by chance.", ""]
+                  f"{n_dist} of {len(comparison)} pointwise two-sided Fisher tests have p < 0.05 "
+                  f"(unadjusted); {n_adjusted} have p < {0.05 / len(comparison):.4g} "
+                  "(Bonferroni threshold). These exploratory tests do not establish a "
+                  "difference across the grid.", ""]
         if n_dist:
             lines += ["| basis | rounds | p | Steane | surface | p-value |", "|---|---|---|---|---|---|"]
             lines += [f"| {c['basis']} | {c['rounds']} | {c['p']:g} | {c['steane']:.2e} | {c['surface']:.2e} | {c['pvalue']:.2g} |"

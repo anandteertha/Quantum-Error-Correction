@@ -1,8 +1,7 @@
 # Anand's Steane memory: usage and integration
 
-This implements Anandteertha's first-half assignment in the team work plan.
-The older [[4,2,2]] proposal remains in the repository as historical context.
-Surface-code memory and the physical baseline are separate teammates' modules.
+This module implements the Steane memory used in the team comparison. The
+older [[4,2,2]] proposal describes a different project scope.
 
 ## Install and run
 
@@ -26,7 +25,7 @@ An installed `steane-memory` command is equivalent to the module command.
 Optional `--shots` and `--seed` flags override the sweep specification.
 The base seed increments in the documented grid order; modes use distinct seeds.
 
-## Interface for Teng's runner
+## Python interface
 
 ```python
 from quantum_memory.steane import SteaneConfig, run_experiment
@@ -37,11 +36,10 @@ record, counts = run_experiment(SteaneConfig(
 ```
 
 The module returns a JSON-serializable summary and an integer-outcome count
-dictionary. The CLI additionally writes raw count files and adds their relative
-paths to the records. Teng can call this function directly or load `results.jsonl`;
-there is no dependency on a common runner that has not yet been supplied.
-The schema below is a concrete proposed interface; team agreement has not been
-claimed. `data/steane/results.jsonl` supplies actual, generated sample records.
+dictionary. The CLI also writes raw count files and adds their relative paths
+to the records. The combined analysis reads `data/steane/results.jsonl` through
+the adapter in `src/qmem/team_format.py`. The fields below describe the saved
+record format.
 
 | Field | Meaning |
 |:--|:--|
@@ -129,12 +127,12 @@ one-interval failure is `q = sum(a_w e^w (1-e)^(7-w))`, where the failure-patter
 counts by binary weight are `a = [0, 0, 21, 7, 28, 0, 7, 1]`; after r intervals it
 is `(1 - (1 - 2q)^r)/2`. These are validation formulas, not substituted shot counts.
 
-This is data-error correction with noiseless operations, not circuit-level fault
-tolerance. A single reused check ancilla is appropriate only for this ideal-check
-milestone. No gate/readout noise, routing, hardware experiment, surface-code
-comparison, or physical-baseline result is claimed. Logical T is outside scope;
-Clifford-only stabilizer simulation cannot supply a non-Clifford resource such as
-magic-state injection.
+This module models data-error correction with noiseless operations. A single
+reused check ancilla is appropriate under that assumption. Gate and readout
+noise, routing, and hardware behavior are outside its model. The physical and
+surface comparisons are in `report/comparison/`. Logical T is outside scope;
+Clifford-only stabilizer simulation cannot supply a non-Clifford resource such
+as magic-state injection.
 
 ## Primary implementation references
 

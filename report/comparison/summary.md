@@ -56,7 +56,7 @@ Noise locations are not counted. Steane reuses one check qubit for all six check
 
 ## Steane vs surface (correction on)
 
-Different at the 5% level in 3 of 24 settings. Pointwise Fisher exact tests, no correction for testing many settings at once, so about one of 24 can come out different by chance.
+3 of 24 pointwise two-sided Fisher tests have p < 0.05 (unadjusted); 0 have p < 0.002083 (Bonferroni threshold). These exploratory tests do not establish a difference across the grid.
 
 | basis | rounds | p | Steane | surface | p-value |
 |---|---|---|---|---|---|

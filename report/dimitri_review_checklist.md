@@ -1,38 +1,47 @@
-# Anand's cross-review of Dimitri's module
+# Independent review of the rotated surface memory
 
-Status: pending source availability. The local repository and origin advertise
-only `main`, containing the older proposal/README before this work. No surface
-module or surface error tests were available for review on November 9, 2026.
-This checklist is prepared for the assigned review; it is not a completed review.
+Prepared from the source, tests, and saved results on November 10, 2026 for
+Anand's cross-review. Anand's approval is pending.
 
-When Dimitri's implementation is supplied, verify:
+## Checks completed
 
-- Both generated distance-three rotated memories use the intended logical basis
-  and observable labels, and document the nine data and eight check qubits.
-- The documented storage point receives one independent I/X/Y/Z channel per
-  data qubit per round, with I = 1-p and X = Y = Z = p/3. Check Stim's precise
-  channel parameter semantics, rather than assuming different depolarizing
-  channel APIs use identical p conventions.
-- Preparation, check gates, resets, and readout remain ideal. Initialization and
-  final measurement boundaries align with the Steane conventions in
-  `docs/steane_integration.md`.
-- Detector and boundary construction matches those ideal checks and storage
-  intervals. PyMatching uses check/detector results alone; no injected fault
-  labels or known target logical answer reach the decoder.
-- All 27 single-data Pauli errors are injected at the documented storage point
-  and tested in both bases. Verify the final logical observable as well as check
-  consistency; a cleared syndrome alone is insufficient.
-- Repeat faults at each relevant time boundary. Include representative multiple
-  faults that expose logical failures and make the test fail if correction is
-  removed.
-- Correction-disabled runs retain the same noise/check schedule, apply no
-  recovery frame, and retain every shot. Nonzero detectors are not a reason to
-  discard a shot.
-- The 48-setting grid, denominator, uncertainty convention, seed, versions,
-  configuration identifier, qubit counts, and gate counts are explicit.
-- Inspect raw results for one agreed integration setting and independently
-  recount logical failures. Resolve any schema/boundary difference before
-  combining with Teng's baseline and Anand's sweep.
+- `src/quantum_memory/surface.py` generates distance-three rotated Z and X
+  memories with nine data qubits, eight check qubits, and an explicit layout.
+  `docs/surface_integration.md` records the logical Z top-row and logical X
+  left-column supports.
+- The only noisy operation in the production memory is one
+  `DEPOLARIZE1(p)` on each data qubit per round. The channel equivalence test
+  in `tests/test_surface.py` compares it with an explicit
+  `PAULI_CHANNEL_1(p/3,p/3,p/3)`. Extraction, reset and final readout are ideal.
+- `make_matcher` builds PyMatching from the configured detector error model.
+  `logical_failures` passes only detector bits to the decoder and compares its
+  predicted frame with the separate observable bit. Injected-fault labels and
+  measured answers do not enter matching.
+- `tests/test_surface.py` checks all 27 one-qubit X/Y/Z faults in each basis,
+  with correction both on and off; it checks fired detectors and final logical
+  recovery. Separate tests place faults at every round boundary and exhibit a
+  two-fault logical failure. The full repository suite passed (487 tests).
+- `scripts/audit_surface_results.py` re-decodes each saved raw outcome and
+  verifies the 48-setting grid, 480,000 shots, denominators, Wilson intervals,
+  resources, and model prediction. Its checked-in `data/surface/audit.json`
+  reports `status: passed`. The integrated comparison reads these records
+  without changing them and reports 120 records, 0 format problems.
 
-Record actual findings and file/line evidence here after source review. Do not
-mark this review complete based on this checklist.
+## Points for the joint report
+
+Stim's generated memory starts from product-state resets. Its first ideal
+checks project the state into the code space; Steane's encoder prepares a full
+codeword before the first storage channel. `docs/surface_integration.md`
+explains the measured logical-memory observable under this ideal, independent
+Pauli model. The joint methods state the boundary difference. The tests
+establish logical-observable recovery under that
+model, not equality of the complete two implementations' initial quantum
+states. Both Qiskit and Stim depth fields use different definitions, so do
+not compare them as a hardware-depth measurement.
+
+## Team sign-off
+
+- [ ] Anand checks this review against Dimitri's current source and agrees with
+  the preparation-boundary wording.
+- [ ] Dimitri verifies the surface description and figure labels in the joint
+  report.

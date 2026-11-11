@@ -1,9 +1,8 @@
 # Dimitri's rotated surface-code memory: usage and integration
 
-This implements Dimitri's first-half assignment in the team work plan: a
-distance-three rotated surface-code memory using Stim's generated circuits and a
-PyMatching decoder, with ideal checks and storage-only Pauli noise. All files are
-new and separate from the Steane module; nothing in Anand's files is changed.
+This module implements a distance-three rotated surface-code memory using
+Stim's generated circuits and a PyMatching decoder, with ideal checks and
+storage-only Pauli noise.
 
 | File | Purpose |
 |:--|:--|
@@ -33,7 +32,7 @@ output folder for a new run so the checked-in results are kept. `--shots` and
 `--seed` override the specification; the base seed increments in grid order
 (bases, rounds, p, correction), so correction on and off use different seeds.
 
-## Interface for Teng's runner
+## Python interface
 
 ```python
 from quantum_memory.surface import SurfaceConfig, run_experiment

@@ -34,6 +34,6 @@ every configured setting has results
 
 48 settings tested, 0 flagged (Bonferroni over 48); smallest p-value 0.18 (steane Z r=1 p=0.03 correction=on)
 
-## [PASS] Correction on beats correction off
+## [PASS] Correction on versus off
 
-on is significantly lower in 48 settings, higher in 0
+pointwise two-sided Fisher p < 0.05: on lower in 48 settings, higher in 0; these tests are unadjusted for the 48 comparisons

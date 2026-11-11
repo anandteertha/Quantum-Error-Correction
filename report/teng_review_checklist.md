@@ -1,27 +1,42 @@
-# Dimitri's cross-review of Teng's baseline and statistics
+# Independent review of the physical baseline and analysis
 
-Status: pending source availability. As of November 10, 2026, `main` has no
-physical-memory baseline, runner or statistics module. This checklist is
-prepared for the assigned review; it is not a completed review.
+Prepared from the source, tests, and saved results on November 10, 2026 for
+Dimitri's cross-review. Dimitri's approval is pending.
 
-When Teng's implementation is available, verify:
+## Checks completed
 
-- The unencoded memory applies the agreed channel once per round (I = 1-p,
-  X = Y = Z = p/3) and is read out in each basis. Its failure rate should match
-  `(1 - (1 - 4p/3)^r) / 2`, since X and Y flip a Z readout and Z and Y flip an X readout.
-- The baseline uses the same rounds, p values, shot counts, seeding rule and
-  record fields as the Steane and surface sweeps, so all three can be combined.
-- Confidence intervals: two-sided 95% Wilson (or another stated method) with a
-  positive upper bound at zero failures and exact 0/1 bounds at the extremes.
-  The Steane and surface modules give 0.000384 for 0/10,000. Check
-  floating-point residue at zero failures; a lower bound of about 1e-18 instead
-  of 0 appeared for 0/200 with the shared formula.
-- The runner loads `results.jsonl` from `data/steane` and `data/surface` without
-  changing them, checks `shots == accepted_shots`, and does not mix
-  correction-off controls across codes. The surface and Steane readouts use
-  logical operators of different weight (3 vs 7), so their uncorrected rates differ for that reason alone.
-- Plots and tables give the denominator, the interval method, and whether a
-  comparison is pointwise or covers the whole grid.
-- One command produces all comparisons, as required by the plan.
+- `src/qmem/baseline.py` prepares one physical qubit in Z or X, applies one
+  independent Pauli storage channel per round, and reads the same basis.
+  `tests/test_qmem_baseline.py` compares both Stim and Qiskit implementations
+  with the exact failure probability
+  `(1 - (1 - 4p/3)^rounds)/2`, including noiseless and fully depolarizing cases.
+- `tests/test_qmem_baseline.py` explicitly checks the noise parameter trap:
+  Qiskit's `depolarizing_error(p)` would give a different per-Pauli probability,
+  whereas the shared channel uses X = Y = Z = p/3.
+- `src/qmem/stats.py` uses pointwise two-sided 95% Wilson intervals by default.
+  `tests/test_qmem_stats.py` checks zero and all-failure endpoints, known
+  values, the 0/10,000 upper bound, and the comparison calculations.
+- `src/qmem/team_format.py` validates and adapts the three teams' saved records
+  without editing their source files. The checked-in
+  `report/comparison/checks.md` records 120 results, complete grid coverage,
+  zero format problems, and nine passing consistency checks.
+- `python -m qmem compare` is the one-command analysis of the saved data.
+  `tests/test_qmem_team_format.py` exercises that CLI, and the full repository
+  suite passed (487 tests). The report tables and plots label shots, controls
+  and pointwise intervals.
 
-Record actual findings and file/line evidence here after source review.
+## Points for the joint report
+
+The correction-off Steane and surface readouts have different logical
+operator weights (seven and three), so compare each control with its own
+corrected run. The comparison's Steane-versus-surface section reports three
+pointwise Fisher tests below 0.05 among 24 settings. The listed p-values are
+0.029, 0.030 and 0.049, none below 0.05/24. The joint report must avoid using
+overlapping Wilson intervals as a test of equal rates, and it must not present
+those three pointwise results as a grid-wide conclusion.
+
+## Team sign-off
+
+- [ ] Dimitri checks this review against Teng's current source and agrees
+  with the statistical wording.
+- [ ] Teng verifies the final report table, plot caption, and comparison text.
