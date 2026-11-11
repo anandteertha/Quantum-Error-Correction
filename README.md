@@ -11,7 +11,7 @@ X bases, with correction on and off. Checking, preparation, reset and readout
 are ideal, so the results demonstrate data-error correction under the stated
 model rather than circuit-level fault tolerance.
 
-The [technical report](report/technical_report.pdf) has an
+The [HW5 report](report2.pdf) has an
 [editable source](report/technical_report.md) and an
 [evidence map](report/evidence_map.md). See the
 [submission checklist](report/submission_checklist.md) for the remaining team
@@ -66,5 +66,4 @@ a new output directory to preserve the checked-in evidence. The source
 records include seeds, simulator versions, configuration IDs, failure counts,
 pointwise 95% Wilson intervals, and circuit resource counts.
 
-The report remains a draft until the three members verify its claims,
-references, and course submission requirements.
+The team should verify the final report against the course submission requirements.

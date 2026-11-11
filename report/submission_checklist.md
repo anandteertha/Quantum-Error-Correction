@@ -14,6 +14,6 @@ submission.
 - [ ] All three verify the selected counts and citations against
   `report/evidence_map.md` and approve the team roster and final wording.
 - [ ] Run the commands in the root `README.md` from a clean environment;
-  regenerate `report/comparison` and `report/technical_report.pdf`.
+  regenerate `report/comparison` and `report2.pdf`.
 - [ ] Inspect the final rendered PDF at submission size, then submit using
   the required course channel.

@@ -2,12 +2,15 @@
 title: "Logical Memory Under Data-Only Pauli Noise"
 subtitle: "Steane and rotated surface codes with ideal syndrome extraction"
 author: "CSC/ECE 569, Group 4: Anandteertha Rao, Dimitri Montgomery, Teng Wang"
-date: "10 November 2026 · team-review draft"
+date: "11 November 2026"
 fontsize: 10pt
 geometry: margin=0.83in
 linestretch: 1.06
 colorlinks: true
 urlcolor: blue
+header-includes:
+  - \usepackage{float}
+  - \floatplacement{figure}{H}
 ---
 
 ## Abstract
@@ -40,11 +43,11 @@ Both code modules test noiseless memories in both bases. The Steane tests inject
 
 ### Correction and the physical reference
 
-![Logical error rate across both bases, round counts, and storage error probabilities. Solid markers are corrected codes; hollow dashed markers are correction-off controls. Gray diamonds show the physical reference. Open down triangles mark zero observed failures at the pointwise 95% Wilson upper bound. Each marker represents 10,000 shots.](comparison/figures/ler_vs_p.pdf){width=100%}
+![Logical error rate across both bases, round counts, and storage error probabilities. Solid markers are corrected codes; hollow dashed markers are correction-off controls. Gray diamonds show the physical reference. Open down triangles mark zero observed failures at the pointwise 95% Wilson upper bound. Each marker represents 10,000 shots.](comparison/figures/ler_vs_p.pdf){width=88%}
 
 The code markers are slightly displaced horizontally to keep them visible. Correction-off readout operators have weight seven (Steane) and three (surface), so each control is compared with its own corrected code.
 
-Table 1 gives failures out of 10,000 at five rounds in the $Z$ basis. The complete results and pointwise intervals are in `report/comparison/summary.md`.
+Table 1 gives failures out of 10,000 at five rounds in the $Z$ basis. The [complete comparison table](https://github.com/twang48_ncstate/quantum-error-detection/blob/main/report/comparison/summary.md) includes both bases, all round counts, and pointwise intervals.
 
 | $p$ | Physical | Steane, corrected | Surface, corrected |
 |:---:|---:|---:|---:|
@@ -59,7 +62,7 @@ Across all 24 basis/round/$p$ settings, both corrected codes have fewer observed
 
 ### Steane versus surface and resource cost
 
-The [combined analysis](comparison/summary.md) lists three pointwise two-sided Fisher tests below 0.05 among 24 corrected-code comparisons, all at $p=0.03$ ($p$-values 0.029, 0.030, and 0.049). None is below $0.05/24$. These results do not establish a difference across the grid. The [`shots_advice.csv`](comparison/shots_advice.csv) file gives approximate shot counts for more precise comparisons.
+The [combined analysis](https://github.com/twang48_ncstate/quantum-error-detection/blob/main/report/comparison/summary.md) lists three pointwise two-sided Fisher tests below 0.05 among 24 corrected-code comparisons, all at $p=0.03$ ($p$-values 0.029, 0.030, and 0.049). None is below $0.05/24$. These results do not establish a difference across the grid. The [shot-planning table](https://github.com/twang48_ncstate/quantum-error-detection/blob/main/report/comparison/shots_advice.csv) gives approximate shot counts for more precise comparisons.
 
 | Memory | Data + check qubits | CNOTs at 1 / 3 / 5 rounds | Correction |
 |:--|:--|:--|:--|
@@ -75,9 +78,45 @@ Both codes correct isolated data faults with ideal extraction, and both have low
 
 The principal limitation is the fault model. No preparation gate, two-qubit gate, reset, check measurement, or final readout can fail. Reusing a single Steane ancilla is especially favorable only under that idealization. We did not model correlated data errors, leakage, routing, or hardware-specific noise. Both memories have distance three, so this experiment cannot establish a threshold by increasing code distance. The surface first-round projection and Steane pre-storage encoding differ as described above. The logical readout metric is appropriate for these two prepared bases, but this study does not demonstrate storage of an arbitrary unknown logical state. The next experiment should add noisy extraction with a common boundary convention, then compare logical failure and resource cost under the revised circuits.
 
-## 5. Reproducibility and sources
+## 5. Team contributions
 
-The repository pins Qiskit 2.6.2, Qiskit Aer 0.18.2, Stim 1.16.0, PyMatching 2.4.0, and Matplotlib 3.11.2 in `pyproject.toml` and the two requirements files. Run instructions are in the root `README.md`. The 120 per-setting records and coded-memory raw counts are under `data/`; individual audits are `data/steane/audit.json` and `data/surface/audit.json`. `python -m qmem compare` rebuilds the comparison table, consistency checks, and figures from those records.
+- **Anandteertha Rao, Steane memory and correction:** Qiskit Aer circuit,
+  syndrome lookup, two-basis sweep, single-fault tests, raw-count audit, and
+  method and findings notes.
+- **Dimitri Montgomery, rotated surface memory and decoding:** Stim circuit
+  and layout, PyMatching decoder, two-basis sweep, single-fault tests,
+  raw-count audit, and method and findings notes.
+- **Teng Wang, physical reference and combined analysis:** uncoded memory,
+  shared result validation, confidence intervals, physical sweep, comparison
+  checks, figures, and evaluation note.
+
+## 6. Open problems and weekly milestones
+
+The open problems are noisy syndrome extraction, different preparation
+boundaries, sparse failures at low $p$, and resource counts from unlike circuit
+representations. The proposed weekly milestones are:
+
+- **Nov 16-22, all three:** agree on gate, reset, and measurement fault rates
+  and a common preparation boundary; deliver a noise protocol and validation
+  cases.
+- **Nov 23-29, Anandteertha and Dimitri:** implement noisy extraction in both
+  memories and test injected circuit faults; deliver tested modules and
+  documented decoder inputs.
+- **Nov 30-Dec 6, Teng with both code owners:** run matched noisy-memory
+  sweeps, add shots at low rates, and audit counts; deliver results,
+  intervals, and a comparison figure.
+- **Dec 7-13, all three:** compare logical failure with qubit and gate cost;
+  deliver a reviewed report and updated run instructions.
+
+Distance-five memory or hardware execution would follow only if the noisy distance-three comparison is complete and time permits.
+
+## 7. Repository, reproducibility, and sources
+
+Repository: <https://github.com/twang48_ncstate/quantum-error-detection>
+
+The repository contains pinned dependencies, 120 per-setting records, coded-memory raw counts, and audit results. The [README](https://github.com/twang48_ncstate/quantum-error-detection#readme) gives run instructions. `python -m qmem compare` rebuilds the comparison table, checks, and figures; `python scripts/build_report.py` rebuilds this PDF.
+
+### References
 
 1. L. Postler *et al.*, “Demonstration of Fault-Tolerant Steane Quantum Error Correction,” *PRX Quantum* **5**, 030326 (2024). <https://doi.org/10.1103/PRXQuantum.5.030326>.
 2. Google Quantum AI and Collaborators, “Quantum error correction below the surface code threshold,” *Nature* **638**, 920-926 (2025). <https://doi.org/10.1038/s41586-024-08449-y>.

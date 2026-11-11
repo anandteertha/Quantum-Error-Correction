@@ -12,7 +12,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "report" / "technical_report.md"
 FIGURE = ROOT / "report" / "comparison" / "figures" / "ler_vs_p.pdf"
-OUTPUT = ROOT / "report" / "technical_report.pdf"
+OUTPUT = ROOT / "report2.pdf"
 
 
 def main() -> None:
