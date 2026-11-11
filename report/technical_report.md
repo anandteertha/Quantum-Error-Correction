@@ -92,23 +92,19 @@ The principal limitation is the fault model. No preparation gate, two-qubit gate
 
 ## 6. Open problems and weekly milestones
 
-The open problems are noisy syndrome extraction, different preparation
+Work starts on 12 November 2026 and is scheduled to finish by 19 November
+2026. The open problems are noisy syndrome extraction, different preparation
 boundaries, sparse failures at low $p$, and resource counts from unlike circuit
-representations. The proposed weekly milestones are:
+representations. The two weekly milestones are:
 
-- **Nov 16-22, all three:** agree on gate, reset, and measurement fault rates
-  and a common preparation boundary; deliver a noise protocol and validation
-  cases.
-- **Nov 23-29, Anandteertha and Dimitri:** implement noisy extraction in both
-  memories and test injected circuit faults; deliver tested modules and
-  documented decoder inputs.
-- **Nov 30-Dec 6, Teng with both code owners:** run matched noisy-memory
-  sweeps, add shots at low rates, and audit counts; deliver results,
-  intervals, and a comparison figure.
-- **Dec 7-13, all three:** compare logical failure with qubit and gate cost;
-  deliver a reviewed report and updated run instructions.
-
-Distance-five memory or hardware execution would follow only if the noisy distance-three comparison is complete and time permits.
+- **Week 1 (Nov 12-15):** All three agree on gate, reset, and measurement fault
+  rates and a common preparation boundary. Anandteertha and Dimitri implement
+  noisy extraction; Teng updates the shared configuration and checks. By
+  Nov 15, deliver a written protocol, tested circuits, and validation cases.
+- **Week 2 (Nov 16-19):** Run matched noisy-memory sweeps on Nov 16-17, adding
+  shots where failures are sparse. Audit counts and compare logical failure
+  with qubit and gate cost on Nov 18. By Nov 19, deliver the reviewed results,
+  figure, final report, and updated run instructions in the repository.
 
 ## 7. Repository, reproducibility, and sources
 
