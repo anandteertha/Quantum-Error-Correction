@@ -1,64 +1,94 @@
 # Logical memory under ideal error correction
 
-CSC/ECE 569, Fall 2026 · Group 4
+CSC/ECE 569, Fall 2026, Group 4: Anandteertha Rao, Dimitri Montgomery, Teng Wang
 
-Team: Anandteertha Rao, Dimitri Montgomery, Teng Wang
+We compare three ways to store one qubit under the same noise:
 
-This project compares a physical qubit, the seven-data-qubit
-Steane code, and a distance-three rotated surface code under independent
-storage Pauli noise. Both encoded memories are measured in the logical Z and
-X bases, with correction on and off. Checking, preparation, reset and readout
-are ideal, so the results demonstrate data-error correction under the stated
-model rather than circuit-level fault tolerance.
+- a physical qubit, with no protection;
+- the Steane [[7,1,3]] code;
+- a distance-3 rotated surface code.
 
-The [HW5 report](report2.pdf) has an
-[editable source](report/technical_report.md). The older [[4,2,2]]
-[HW4 proposal](project_group4.pdf) describes a different project scope.
+In each round, every data qubit gets an X, Y or Z error with probability p/3 each. The checks, resets and readout are perfect. Both codes are run in the Z and X bases, with correction on and off.
 
-## Reproduce the checks and comparison
-
-Python 3.11 or newer is required. From the repository root, on PowerShell:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e '.[test]' -r requirements-surface.txt -r requirements-analysis.txt
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m qmem compare
-```
-
-On macOS or Linux, use `.venv/bin/python` for the last three commands.
-The comparison command reads the checked-in results and regenerates the
-[table](report/comparison/summary.md), [consistency checks](report/comparison/checks.md),
-[shot planning](report/comparison/shots_advice.csv), and [figures](report/comparison/figures/ler_vs_p.pdf).
-The saved comparison contains 120 records, 10,000 shots per record, and no
-postselection. Its checked-in checks report 9 passes, 0 warnings, 0 failures;
-the full local test suite passed 487 tests on November 10, 2026.
-
-To rebuild the report PDF after editing its Markdown or regenerating figures,
-install Pandoc and XeLaTeX, then run:
-
-```powershell
-.\.venv\Scripts\python.exe scripts/build_report.py
-```
-
-## Repository contents
-
-| Path | Purpose |
+| | |
 |:--|:--|
-| `src/quantum_memory/steane.py`, `run_steane.py` | Qiskit Aer Steane memory and sweep |
-| `src/quantum_memory/surface.py`, `run_surface.py` | Stim/PyMatching surface memory and sweep |
-| `src/qmem/` | Physical reference, result validation, statistics, and comparison |
-| `configs/` | Three documented experiment grids |
-| `data/` | Saved per-setting records, raw coded-memory counts, and audits |
-| `report/comparison/` | Combined table, checks, shot estimates, and reproducible figures |
-| `report/` | Report source and individual method/findings notes |
-| `tests/` | Circuit, decoder, baseline, schema, statistics, and integration tests |
+| Final report | [report3.pdf](report3.pdf) |
+| Slides | [project.pptx](project.pptx) |
+| Demo notebook | [notebooks/quantum_memory_demo.ipynb](notebooks/quantum_memory_demo.ipynb) |
+| HW5 report | [report2.pdf](report2.pdf) |
+| HW4 proposal (earlier scope) | [project_group4.pdf](project_group4.pdf) |
 
-The Steane and surface sweeps each have 48 settings and 480,000 shots;
-the physical sweep has 24 settings and 240,000 shots. Their run commands
-and output conventions are in [Steane integration](docs/steane_integration.md),
-[surface integration](docs/surface_integration.md), and
-[physical comparison](docs/physical_and_comparison.md). Run a new sweep into
-a new output directory to preserve the checked-in evidence. The source
-records include seeds, simulator versions, configuration IDs, failure counts,
-pointwise 95% Wilson intervals, and circuit resource counts.
+## Requirements
+
+- Python 3.11 or newer, and git.
+- Python packages, pinned in [pyproject.toml](pyproject.toml), [requirements-surface.txt](requirements-surface.txt), [requirements-analysis.txt](requirements-analysis.txt) and [requirements-notebook.txt](requirements-notebook.txt):
+  - [Qiskit](https://github.com/Qiskit/qiskit) and [Qiskit Aer](https://github.com/Qiskit/qiskit-aer): Steane code
+  - [Stim](https://github.com/quantumlib/Stim) and [PyMatching](https://github.com/oscarhiggott/PyMatching): surface code and physical qubit
+  - [matplotlib](https://matplotlib.org): figures
+  - [pytest](https://pytest.org): tests
+  - [JupyterLab](https://jupyter.org): the notebook
+
+## Install
+
+macOS or Linux:
+
+```bash
+git clone https://github.com/twang48_ncstate/quantum-error-detection.git
+cd quantum-error-detection
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[test]" -r requirements-surface.txt -r requirements-analysis.txt -r requirements-notebook.txt
+```
+
+Windows (PowerShell): use the same commands, but create the environment with `python -m venv .venv` and activate it with `.\.venv\Scripts\Activate.ps1`.
+
+There is nothing to compile; the `pip install` step is the build. All paths are relative to the repository folder, so nothing depends on your user name or where you clone it.
+
+## Test
+
+```bash
+pytest -q
+```
+
+Expected result: `487 passed` (about 30 seconds).
+
+## Run the demo
+
+```bash
+jupyter lab notebooks/quantum_memory_demo.ipynb
+```
+
+Run all cells. It takes about 40 seconds. The notebook runs small live examples of all three memories, single-error tests, the full saved comparison, the test suite, and the open problems. It is also saved with its outputs, so it can be read without running it.
+
+## Reproduce the results
+
+Each sweep runs every setting (both bases; 1, 3 and 5 rounds; p = 0.001, 0.003, 0.01, 0.03; correction on and off) with 10,000 shots. Writing to `tmp/` keeps the checked-in results in `data/` unchanged.
+
+```bash
+python -m qmem.run_physical --config configs/physical_sweep.json --output tmp/physical
+python -m quantum_memory.run_steane --config configs/steane_sweep.json --output tmp/steane
+python -m quantum_memory.run_surface --config configs/surface_sweep.json --output tmp/surface
+python -m qmem compare tmp/physical tmp/steane tmp/surface --output tmp/comparison
+```
+
+`python -m qmem compare` with no arguments rebuilds [report/comparison/](report/comparison/) from the saved results in `data/`.
+
+## Repository layout
+
+| Path | What it holds |
+|:--|:--|
+| `src/quantum_memory/steane.py`, `run_steane.py` | Steane code memory and sweep (Qiskit Aer) |
+| `src/quantum_memory/surface.py`, `run_surface.py` | Surface code memory and sweep (Stim, PyMatching) |
+| `src/qmem/` | Physical qubit, result checks, statistics, comparison, figures |
+| `tests/` | All tests |
+| `notebooks/` | Demo notebook |
+| `configs/` | Experiment settings |
+| `data/` | Saved results, raw counts and audits |
+| `report/` | Report source, comparison table and figures, method notes |
+| `docs/` | Usage guide for each module |
+
+## Who did what
+
+- **Anandteertha Rao:** Steane code memory, lookup decoder, tests and sweep; combined the HW5 report and the final report.
+- **Dimitri Montgomery:** surface code memory, PyMatching decoder, tests and sweep; demo notebook and README.
+- **Teng Wang:** physical qubit baseline, shared analysis (`qmem`), statistics, comparison checks and figures; merged the slides.

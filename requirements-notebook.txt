@@ -1,0 +1,4 @@
+# Extra packages for the demo notebook (notebooks/quantum_memory_demo.ipynb).
+# Install with the others: pip install -e ".[test]" -r requirements-surface.txt -r requirements-analysis.txt -r requirements-notebook.txt
+jupyterlab==4.6.6
+ipykernel==7.4.0
