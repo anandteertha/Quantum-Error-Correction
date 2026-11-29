@@ -66,6 +66,8 @@ jupyter lab notebooks/quantum_memory_demo.ipynb
 Run all cells. Allow a few minutes: the notebook runs live examples of all three
 memories, single-error tests, the full saved comparison, the test suite, and the
 open problems. Its saved outputs also make it readable without running it.
+Small live samples may have different exact counts on other simulator builds;
+the report's main results come from the checked-in `data/` records.
 
 ## Reproduce the results
 
