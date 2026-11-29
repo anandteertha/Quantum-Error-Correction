@@ -28,6 +28,10 @@ In each round, every data qubit gets an X, Y or Z error with probability p/3 eac
   - [pytest](https://pytest.org): tests
   - [JupyterLab](https://jupyter.org): the notebook
 
+Pandoc and XeLaTeX are needed only to rebuild the report PDF. `python-pptx`,
+pinned in [requirements-slides.txt](requirements-slides.txt), is needed only
+to rebuild the PowerPoint deck.
+
 ## Install
 
 macOS or Linux:
@@ -50,7 +54,8 @@ There is nothing to compile; the `pip install` step is the build. All paths are 
 pytest -q
 ```
 
-Expected result: `487 passed` (about 30 seconds).
+Expected result: `487 passed`. Runtime depends on the machine; the full suite
+took about 85 seconds in the final check.
 
 ## Run the demo
 
@@ -58,7 +63,9 @@ Expected result: `487 passed` (about 30 seconds).
 jupyter lab notebooks/quantum_memory_demo.ipynb
 ```
 
-Run all cells. It takes about 40 seconds. The notebook runs small live examples of all three memories, single-error tests, the full saved comparison, the test suite, and the open problems. It is also saved with its outputs, so it can be read without running it.
+Run all cells. Allow a few minutes: the notebook runs live examples of all three
+memories, single-error tests, the full saved comparison, the test suite, and the
+open problems. Its saved outputs also make it readable without running it.
 
 ## Reproduce the results
 
@@ -73,6 +80,17 @@ python -m qmem compare tmp/physical tmp/steane tmp/surface --output tmp/comparis
 
 `python -m qmem compare` with no arguments rebuilds [report/comparison/](report/comparison/) from the saved results in `data/`.
 
+To rebuild the final report and slides after changing their sources:
+
+```bash
+pip install -r requirements-slides.txt
+python scripts/build_report.py report3
+python slides/build_slides.py
+```
+
+The report build also requires `pandoc` and `xelatex` on `PATH`.
+The earlier HW5 PDF can be rebuilt with `python scripts/build_report.py report2`.
+
 ## Repository layout
 
 | Path | What it holds |
@@ -84,11 +102,12 @@ python -m qmem compare tmp/physical tmp/steane tmp/surface --output tmp/comparis
 | `notebooks/` | Demo notebook |
 | `configs/` | Experiment settings |
 | `data/` | Saved results, raw counts and audits |
-| `report/` | Report source, comparison table and figures, method notes |
+| `report/` | Editable report sources, comparison table and figures, method notes |
+| `slides/` | Editable presentation build script |
 | `docs/` | Usage guide for each module |
 
 ## Who did what
 
-- **Anandteertha Rao:** Steane code memory, lookup decoder, tests and sweep; combined the HW5 report and the final report.
+- **Anandteertha Rao:** Steane code memory, lookup decoder, tests and sweep; final report and presentation assembly.
 - **Dimitri Montgomery:** surface code memory, PyMatching decoder, tests and sweep; demo notebook and README.
-- **Teng Wang:** physical qubit baseline, shared analysis (`qmem`), statistics, comparison checks and figures; merged the slides.
+- **Teng Wang:** physical qubit baseline, shared analysis (`qmem`), statistics, comparison checks and figures.
